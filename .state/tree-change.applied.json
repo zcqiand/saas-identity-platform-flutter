@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "approved": false,
+  "mirror": true,
+  "base_sha": "7b664017fd0bc0d3",
+  "summary": "M01.F04 F 行倒挂修正第二步（开发中→已上线）——三 I 行已 GA，REQ-2026-001 §7「2026-10-07 人工验收通过」验收记录在案，2026-12-08 用户澄清裁决按推荐收口",
+  "changes": [
+    {
+      "id": "M01.F04",
+      "action": "变更",
+      "name": "SSO 登录",
+      "reason": "REQ-2026-001"
+    }
+  ],
+  "sync_files": [
+    "docs/requirements/REQ-2026-001-login-slice.md",
+    "docs/requirements/REQ-2026-013-flutter-catch-up.md"
+  ],
+  "applied_at": "2026-12-08T07:34:58+0800"
+}
