@@ -11,6 +11,7 @@ Serializers _$serializers =
           ..add(AdminClientsListClients200Response.serializer)
           ..add(AdminClientsSetClientStatusRequest.serializer)
           ..add(AdminTenantsListTenants200Response.serializer)
+          ..add(AdminUsersListSysUsers200Response.serializer)
           ..add(AuthorizeCodeRequest.serializer)
           ..add(AuthorizeCodeRequestResponseTypeEnum.serializer)
           ..add(ClientMenusMoveSysMenuRequest.serializer)
@@ -43,12 +44,9 @@ Serializers _$serializers =
           ..add(Tenant.serializer)
           ..add(TenantApplication.serializer)
           ..add(TenantApplicationsListTenantApplications200Response.serializer)
-          ..add(TenantMember.serializer)
           ..add(TenantMemberStatus.serializer)
           ..add(TenantMemberUserView.serializer)
-          ..add(TenantMemberView.serializer)
           ..add(TenantMembersChangeTenantUserStatusRequest.serializer)
-          ..add(TenantMembersInviteTenantUserRequest.serializer)
           ..add(TenantMembersListTenantUsers200Response.serializer)
           ..add(TenantMembership.serializer)
           ..add(TenantRolesListSysRoles200Response.serializer)
@@ -97,12 +95,12 @@ Serializers _$serializers =
             () => ListBuilder<String>(),
           )
           ..addBuilderFactory(
-            const FullType(BuiltList, const [const FullType(String)]),
-            () => ListBuilder<String>(),
-          )
-          ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(SysRole)]),
             () => ListBuilder<SysRole>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(SysUser)]),
+            () => ListBuilder<SysUser>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(Tenant)]),

@@ -73,7 +73,7 @@ class _$AuthorizeCodeRequest extends AuthorizeCodeRequest {
   @override
   final AuthorizeCodeRequestResponseTypeEnum responseType;
   @override
-  final String? scope;
+  final String scope;
   @override
   final String state;
 
@@ -85,7 +85,7 @@ class _$AuthorizeCodeRequest extends AuthorizeCodeRequest {
     required this.clientId,
     required this.redirectUri,
     required this.responseType,
-    this.scope,
+    required this.scope,
     required this.state,
   }) : super._();
   @override
@@ -207,7 +207,11 @@ class AuthorizeCodeRequestBuilder
             r'AuthorizeCodeRequest',
             'responseType',
           ),
-          scope: scope,
+          scope: BuiltValueNullFieldError.checkNotNull(
+            scope,
+            r'AuthorizeCodeRequest',
+            'scope',
+          ),
           state: BuiltValueNullFieldError.checkNotNull(
             state,
             r'AuthorizeCodeRequest',

@@ -23,6 +23,20 @@
 
 ## [Unreleased]
 
+- refactor(contract): 2026-12-08 人裁①③批回放——invitations 退役 + oauth authorize
+  scope 必填（shared 0aa9bf7，gen-shared 重放 shared HEAD 0aa9bf7）：
+  - 生成面：`TenantMembersInviteTenantUser*` 客户端与 `TenantMembersInviteTenantUserRequest` /
+    `TenantMember` / `TenantMemberView` 模型删除；`admin_users_api` +
+    `AdminUsersListSysUsers200Response` 生成件首次入库（漏同步 op 随批拉进，暂无消费面）；
+    `AuthorizeCodeRequest.scope` 改必填（@minLength 1）
+  - 手写面：`member_invite_dialog.dart` 删除（I06 邀请 UI）；`member_list_page.dart`
+    删 import + `_openInvite` + AppBar 邀请入口；`tenant_members_test.dart` 删 I06
+    测试与 import；`tenant_fixtures.dart` 删 `inviteViewJson`
+  - docs：REQ-2026-013 影响面表补勘误注记（I06 验收链收窄为 I01-I05、I08；
+    I07 改判废弃非规划；AC-3 随注）
+  - 树镜像 I06/I07 废弃提案已预置 `.state/tree-change.json`（approved=false，
+    废弃类人裁通道，待人 `--approve`）
+  - 门禁 L0-L5 全绿
 - docs+tree(req): REQ-2026-013 验收收口批 GA 翻转收官（2026-12-08 用户签收
   「人工验收通过」）——① 8 份 REQ（004~008/010/011/012）各补「人工验收记录
   （GA 前置锚）」节：批①②③ live 探针 37 行机器证据（M00 18/19+M01 4/4+

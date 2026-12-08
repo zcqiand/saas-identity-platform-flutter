@@ -1,33 +1,31 @@
 {
   "schema": 1,
   "project": "saas-identity-platform-flutter",
-  "current_task": "REQ-2026-013 验收收口批——批①②③ live 自动化探针段收官（37 行机器证据齐），待人末段签收",
+  "current_task": "REQ-2026-013 验收收口批收官（2026-12-08 用户签收「人工验收通过」）：8 份 REQ 验收记录 + 树 45 行 GA 翻转，commit 7d32c82 已推 master",
   "done": [
-    "澄清裁决 6 项落 REQ-2026-013 §澄清记录 + 树三写收官（M01.F04 F 行 GA / I08 开发中）commit c223b26 已推 master",
-    "批① M00 live 探针：19 行 18 PASS + F02.I06 BLOCKED（nextjs 缺 POST /members/invitations 路由 405）",
-    "批② M01 live 探针：4 行全 PASS（whoami/分配角色/我的租户/切租户）",
-    "批③ M04 live 探针：15 行全 PASS（admin clients CRUD+启停/authorize 签发 code/菜单 CRUD+reorder+move-parent）；I08 契约前提探明 GET /me/menus=按 clientId 键控对象信封",
-    "发现 3 条待人裁：① nextjs 缺 invitations 路由（阻塞 F02.I06 GA）② PUT role-menus 无效 menuId→500 应 4xx ③ authorize scope 契约 optional vs 后端必填口径分叉（ADR-0029 类）",
-    "gate L0-L5 exit 0（2026-12-08 全量回归）；saas_dev 无探针残留（临时角色/成员/订阅/应用/菜单全删还原）",
-    "证据档 _work/acceptance-batch1/evidence-m00.md（批①②③矩阵+发现 1-3+I08 形状基准）落盘"
+    "批①②③ live 探针段收官（M00 18/19 + M01 4/4 + M04 15/15，证据 _work/acceptance-batch1/evidence-m00.md）",
+    "8 份 REQ（004~008/010/011/012）各补「人工验收记录（GA 前置锚）」节（用户签收句在案）",
+    "树 GA 翻转 45 行（37 I + 8 F）开发中→已上线：一提案（45 changes）一 report 一 apply 一整文件 Write，PostToolUse hook 自动焚令牌（applied.json 45 changes 在档）",
+    "不翻注记落行：M00.F02.I06（nextjs 缺 invitations 路由 405 人裁项）/ I07（待 BASE）/ M04.F03.I02（裁定不交付）/ M04.F04.I08（批③补角中）/ M01.F05（规划）",
+    "全量门禁 L0-L5 绿 exit 0（69 条目；软告警「已上线无设计映射」45 项同族既有类）",
+    "commit 7d32c82 已推 master；CHANGELOG [Unreleased] 记批",
+    "【事故与处置】suite 父仓误提交 5a1a37a（git add -A 无 cd 落错仓，16 悬空 gitlink + 6 无登记 harness gitlink 已推）——用户裁强推回退：mixed reset dcb9089 + force push，工作区待提交态 68 行复原，harness 回未跟踪"
   ],
-  "next": "待人末段签收 → 签收后：验收记录「人工验收通过」补落 REQ-2026-004~008/010/011/012 → mirror 免批 GA 翻转 38 I+对应 F/M 行（分批 tree_change --apply，一提案一写）；批③ I08 red-first 补角交付（契约形状基准已探明）；发现 1-3 处置待人裁",
+  "next": "批③ M04.F04.I08 当前用户有效菜单 red-first 补角交付（契约形状基准：GET /me/menus 返回按 clientId 键控对象信封 {\"<clientId>\":[EffectiveMenuNode...]}，M04.F04 F 行说明列勘误随批③）；交付后随批③验收波翻 I08+M04.F04 F 行",
   "open_questions": [
-    "人裁 1：nextjs 缺 POST /tenants/{tenantId}/members/invitations API route（405）——补 route+CT 同步断言（硬规则 §2），阻塞 flutter F02.I06 GA",
+    "人裁 1：nextjs 缺 POST /tenants/{tenantId}/members/invitations API route（405）——补 route+CT 同步断言（硬规则 §2），阻塞 flutter M00.F02.I06 GA",
     "人裁 2：nextjs PUT role-menus 无效 menuId→500 应 4xx",
     "人裁 3：authorize scope 契约 optional vs nextjs 必填——ADR-0029 类三选（改契约/改实现/CT 补断言）",
-    "挂账：saasp 3fb13e1 push+tag（人裁-held，最优先）",
-    "M04.F04 F 行说明列勘误随批③验收波执行"
+    "挂账：saasp 3fb13e1 push+tag（人裁-held，最优先）；suite 侧 flutter gitlink 推进 7d32c82 随下次 chore(state) 批"
   ],
   "dont": [
-    "GA 翻转在用户签收前不得执行（mirror 免批前提=REQ 里「人工验收通过」句，只有人能给）",
-    "发现 1-3 是 nextjs 基准仓问题：按「nextjs 有问题报人裁禁私改」，禁私修",
-    "不要凭树说明列推状态（M04.F04 说明列勘误未做）",
-    "不要改 .harness/stack.json 让门变松",
-    "dev server bm79jn0qi（5101）后续探针要用，勿随意杀"
+    "Bash 每条命令自带绝对 cd——本次无 cd 落错仓 git add -A 误推 suite master（用户裁强推回退处置），三犯在案",
+    "GA 翻转前提=REQ 里「人工验收通过」句；未签收行（I06/I08）不得翻",
+    "不要凭树说明列推状态；不要改 .harness/stack.json 让门变松",
+    "dev server bm79jn0qi（nextjs 5101）勿随意杀"
   ],
   "last_gate_passed_at": "2026-12-08",
-  "last_slice": "REQ-2026-013 验收收口批：M00 18/19 + M01 4/4 + M04 15/15 live 探针全过，37 行机器证据齐，3 条 nextjs 缺陷/分叉入人裁清单，待人末段签收",
-  "pending": "人签收 → 验收记录补落 9 份 REQ → GA 翻转（38 I+F/M）→ 批③ I08 red-first 交付；F02.I06 挂起待发现 1 人裁",
+  "last_slice": "REQ-2026-013 验收收口批 GA 翻转：45 行 GA（37 I+8 F）+ 8 REQ 验收记录 + 门禁全绿，7d32c82 已推",
+  "pending": "批③ I08 red-first 补角交付；M00.F02.I06 挂起待人裁 1；三条 nextjs 缺陷/分叉人裁清单",
   "updated": "2026-12-08"
 }

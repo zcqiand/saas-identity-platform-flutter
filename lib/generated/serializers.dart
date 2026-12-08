@@ -17,6 +17,7 @@ import 'package:saas_identity_platform_flutter/generated/model/date.dart';
 import 'package:saas_identity_platform_flutter/generated/model/admin_clients_list_clients200_response.dart';
 import 'package:saas_identity_platform_flutter/generated/model/admin_clients_set_client_status_request.dart';
 import 'package:saas_identity_platform_flutter/generated/model/admin_tenants_list_tenants200_response.dart';
+import 'package:saas_identity_platform_flutter/generated/model/admin_users_list_sys_users200_response.dart';
 import 'package:saas_identity_platform_flutter/generated/model/authorize_code_request.dart';
 import 'package:saas_identity_platform_flutter/generated/model/client_menus_move_sys_menu_request.dart';
 import 'package:saas_identity_platform_flutter/generated/model/create_o_auth_client_request.dart';
@@ -48,12 +49,9 @@ import 'package:saas_identity_platform_flutter/generated/model/sys_user_status.d
 import 'package:saas_identity_platform_flutter/generated/model/tenant.dart';
 import 'package:saas_identity_platform_flutter/generated/model/tenant_application.dart';
 import 'package:saas_identity_platform_flutter/generated/model/tenant_applications_list_tenant_applications200_response.dart';
-import 'package:saas_identity_platform_flutter/generated/model/tenant_member.dart';
 import 'package:saas_identity_platform_flutter/generated/model/tenant_member_status.dart';
 import 'package:saas_identity_platform_flutter/generated/model/tenant_member_user_view.dart';
-import 'package:saas_identity_platform_flutter/generated/model/tenant_member_view.dart';
 import 'package:saas_identity_platform_flutter/generated/model/tenant_members_change_tenant_user_status_request.dart';
-import 'package:saas_identity_platform_flutter/generated/model/tenant_members_invite_tenant_user_request.dart';
 import 'package:saas_identity_platform_flutter/generated/model/tenant_members_list_tenant_users200_response.dart';
 import 'package:saas_identity_platform_flutter/generated/model/tenant_membership.dart';
 import 'package:saas_identity_platform_flutter/generated/model/tenant_roles_list_sys_roles200_response.dart';
@@ -73,6 +71,7 @@ part 'serializers.g.dart';
   AdminClientsListClients200Response,
   AdminClientsSetClientStatusRequest,
   AdminTenantsListTenants200Response,
+  AdminUsersListSysUsers200Response,
   AuthorizeCodeRequest,
   ClientMenusMoveSysMenuRequest,
   CreateOAuthClientRequest,
@@ -104,12 +103,9 @@ part 'serializers.g.dart';
   Tenant,
   TenantApplication,
   TenantApplicationsListTenantApplications200Response,
-  TenantMember,
   TenantMemberStatus,
   TenantMemberUserView,
-  TenantMemberView,
   TenantMembersChangeTenantUserStatusRequest,
-  TenantMembersInviteTenantUserRequest,
   TenantMembersListTenantUsers200Response,
   TenantMembership,
   TenantRolesListSysRoles200Response,
@@ -126,12 +122,24 @@ part 'serializers.g.dart';
 Serializers serializers =
     (_$serializers.toBuilder()
           ..addBuilderFactory(
-            const FullType(BuiltList, [FullType(SysMenu)]),
-            () => ListBuilder<SysMenu>(),
-          )
-          ..addBuilderFactory(
             const FullType(BuiltList, [FullType(SysRole)]),
             () => ListBuilder<SysRole>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, [FullType(SysUser)]),
+            () => ListBuilder<SysUser>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, [FullType(String), FullType(BuiltList)]),
+            () => MapBuilder<String, BuiltList>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, [FullType(TenantApplication)]),
+            () => ListBuilder<TenantApplication>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, [FullType(SysMenu)]),
+            () => ListBuilder<SysMenu>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, [FullType(Tenant)]),
@@ -147,10 +155,6 @@ Serializers serializers =
               FullType.nullable(JsonObject),
             ]),
             () => MapBuilder<String, JsonObject?>(),
-          )
-          ..addBuilderFactory(
-            const FullType(BuiltMap, [FullType(String), FullType(BuiltList)]),
-            () => MapBuilder<String, BuiltList>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, [FullType(TenantMembership)]),
@@ -171,10 +175,6 @@ Serializers serializers =
           ..addBuilderFactory(
             const FullType(BuiltMap, [FullType(String), FullType(JsonObject)]),
             () => MapBuilder<String, JsonObject>(),
-          )
-          ..addBuilderFactory(
-            const FullType(BuiltList, [FullType(TenantApplication)]),
-            () => ListBuilder<TenantApplication>(),
           )
           ..add(const OneOfSerializer())
           ..add(const AnyOfSerializer())

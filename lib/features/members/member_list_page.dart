@@ -8,7 +8,6 @@ import 'package:saas_identity_platform_flutter/generated/saas_shared_generated.d
 import 'assign_member_roles_dialog.dart';
 import 'member_detail_page.dart';
 import 'member_form_dialog.dart';
-import 'member_invite_dialog.dart';
 import 'member_list_controller.dart';
 import 'member_providers.dart';
 import 'member_status_label.dart';
@@ -66,22 +65,6 @@ class _MemberListPageState extends ConsumerState<MemberListPage> {
     if (saved ?? false) {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('角色已更新')));
-    }
-    await ref
-        .read(memberListControllerProvider(widget.tenantId).notifier)
-        .load(silent: true);
-  }
-
-  /// 邀请入口（I06）：收窗后 SnackBar + silent 回刷（被邀人 invited 入列）。
-  Future<void> _openInvite() async {
-    final sent = await showDialog<bool>(
-      context: context,
-      builder: (_) => MemberInviteDialog(tenantId: widget.tenantId),
-    );
-    if (!mounted) return;
-    if (sent ?? false) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('邀请已发送')));
     }
     await ref
         .read(memberListControllerProvider(widget.tenantId).notifier)
@@ -163,17 +146,7 @@ class _MemberListPageState extends ConsumerState<MemberListPage> {
   Widget build(BuildContext context) {
     final listState = ref.watch(memberListControllerProvider(widget.tenantId));
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('成员'),
-        actions: [
-          // 邀请入口（I06）。
-          IconButton(
-            tooltip: '邀请成员',
-            icon: const Icon(Icons.person_add_alt_1_outlined),
-            onPressed: _openInvite,
-          ),
-        ],
-      ),
+      appBar: AppBar(title: const Text('成员')),
       // 创建入口（I02）：FAB 悬浮，弹窗双态复用（I04 编辑走行内入口）。
       floatingActionButton: FloatingActionButton(
         tooltip: '新建成员',

@@ -10,7 +10,7 @@ class _$CreateSysUserRequest extends CreateSysUserRequest {
   @override
   final String username;
   @override
-  final String password;
+  final String? password;
   @override
   final String? email;
   @override
@@ -22,7 +22,7 @@ class _$CreateSysUserRequest extends CreateSysUserRequest {
 
   _$CreateSysUserRequest._({
     required this.username,
-    required this.password,
+    this.password,
     this.email,
     this.mobile,
   }) : super._();
@@ -125,11 +125,7 @@ class CreateSysUserRequestBuilder
             r'CreateSysUserRequest',
             'username',
           ),
-          password: BuiltValueNullFieldError.checkNotNull(
-            password,
-            r'CreateSysUserRequest',
-            'password',
-          ),
+          password: password,
           email: email,
           mobile: mobile,
         );

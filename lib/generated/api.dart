@@ -11,6 +11,7 @@ import 'package:saas_identity_platform_flutter/generated/auth/bearer_auth.dart';
 import 'package:saas_identity_platform_flutter/generated/auth/oauth.dart';
 import 'package:saas_identity_platform_flutter/generated/api/admin_clients_api.dart';
 import 'package:saas_identity_platform_flutter/generated/api/admin_tenants_api.dart';
+import 'package:saas_identity_platform_flutter/generated/api/admin_users_api.dart';
 import 'package:saas_identity_platform_flutter/generated/api/auth_api.dart';
 import 'package:saas_identity_platform_flutter/generated/api/client_menus_api.dart';
 import 'package:saas_identity_platform_flutter/generated/api/clients_api.dart';
@@ -147,6 +148,12 @@ class SaasSharedGenerated {
   /// by doing that all interceptors will not be executed
   AdminTenantsApi getAdminTenantsApi() {
     return AdminTenantsApi(dio, serializers);
+  }
+
+  /// Get AdminUsersApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AdminUsersApi getAdminUsersApi() {
+    return AdminUsersApi(dio, serializers);
   }
 
   /// Get AuthApi instance, base route and serializer can be overridden by a given but be careful,

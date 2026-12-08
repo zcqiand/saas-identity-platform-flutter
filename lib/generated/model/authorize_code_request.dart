@@ -31,7 +31,7 @@ abstract class AuthorizeCodeRequest
   // enum responseTypeEnum {  code,  };
 
   @BuiltValueField(wireName: r'scope')
-  String? get scope;
+  String get scope;
 
   @BuiltValueField(wireName: r'state')
   String get state;
@@ -80,13 +80,11 @@ class _$AuthorizeCodeRequestSerializer
       object.responseType,
       specifiedType: const FullType(AuthorizeCodeRequestResponseTypeEnum),
     );
-    if (object.scope != null) {
-      yield r'scope';
-      yield serializers.serialize(
-        object.scope,
-        specifiedType: const FullType(String),
-      );
-    }
+    yield r'scope';
+    yield serializers.serialize(
+      object.scope,
+      specifiedType: const FullType(String),
+    );
     yield r'state';
     yield serializers.serialize(
       object.state,
@@ -143,9 +141,8 @@ class _$AuthorizeCodeRequestSerializer
         case r'scope':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.scope = valueDes;
           break;
         case r'state':

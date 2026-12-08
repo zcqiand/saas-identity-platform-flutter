@@ -1,7 +1,7 @@
 {
-  "api_synced_sha": "2b72cea7fed42cae72d57c36724a65b884b9ef66",
-  "api_synced_at": "2026-11-01T14:10:38.898435+00:00",
+  "api_synced_sha": "0aa9bf7251d1782c9ff2541e446ca66663b8654e",
+  "api_synced_at": "2026-12-08T06:26:11.363351+00:00",
   "api_synced_cmd": "gen-shared.sh",
-  "shared_sha": "2b72cea7fed42cae72d57c36724a65b884b9ef66",
+  "shared_sha": "0aa9bf7251d1782c9ff2541e446ca66663b8654e",
   "consumer_repo": "saas-identity-platform-flutter"
 }

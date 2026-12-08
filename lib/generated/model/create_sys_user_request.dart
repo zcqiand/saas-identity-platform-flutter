@@ -22,7 +22,7 @@ abstract class CreateSysUserRequest
   String get username;
 
   @BuiltValueField(wireName: r'password')
-  String get password;
+  String? get password;
 
   @BuiltValueField(wireName: r'email')
   String? get email;
@@ -64,11 +64,13 @@ class _$CreateSysUserRequestSerializer
       object.username,
       specifiedType: const FullType(String),
     );
-    yield r'password';
-    yield serializers.serialize(
-      object.password,
-      specifiedType: const FullType(String),
-    );
+    if (object.password != null) {
+      yield r'password';
+      yield serializers.serialize(
+        object.password,
+        specifiedType: const FullType(String),
+      );
+    }
     if (object.email != null) {
       yield r'email';
       yield serializers.serialize(
@@ -120,8 +122,9 @@ class _$CreateSysUserRequestSerializer
         case r'password':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.password = valueDes;
           break;
         case r'email':

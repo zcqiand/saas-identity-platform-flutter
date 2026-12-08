@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:saas_identity_platform_flutter/core/auth/providers.dart';
 import 'package:saas_identity_platform_flutter/features/members/member_form_dialog.dart';
-import 'package:saas_identity_platform_flutter/features/members/member_invite_dialog.dart';
 import 'package:saas_identity_platform_flutter/features/members/member_list_page.dart';
 import 'package:saas_identity_platform_flutter/generated/saas_shared_generated.dart';
 
@@ -236,38 +235,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(deleteCalls, 0);
     expect(find.byType(AlertDialog), findsNothing);
-  });
-
-  testWidgets('appbar 邀请：POST invitations body 恰两字段（I06 证明）', (tester) async {
-    // fn: M00.F02.I06
-    TenantMembersInviteTenantUserRequest? captured;
-    final (dio, adapter) = tenantRig();
-    adapter.onGet('/api/v1/tenants/t-1/members', (server) {
-      server.reply(200, memberListJson([memberJson()]));
-    });
-    adapter.onPost('/api/v1/tenants/t-1/members/invitations', (server) {
-      server.reply(200, (RequestOptions options) {
-        captured = standardSerializers.deserializeWith(
-          TenantMembersInviteTenantUserRequest.serializer,
-          options.data as Map<String, dynamic>,
-        )!;
-        return inviteViewJson();
-      });
-    });
-    await pumpMembers(tester, dio);
-    await tester.tap(find.byTooltip('邀请成员'));
-    await tester.pumpAndSettle();
-    await tester.enterText(
-      find.widgetWithText(TextField, '邮箱'),
-      'inv@example.com',
-    );
-    await tester.tap(find.widgetWithText(FilledButton, '发送邀请'));
-    await tester.pumpAndSettle();
-    expect(captured, isNotNull);
-    expect(captured!.email, 'inv@example.com');
-    expect(captured!.mobile, isNull);
-    expect(find.byType(MemberInviteDialog), findsNothing);
-    expect(find.text('邀请已发送'), findsOneWidget);
   });
 
   testWidgets('行状态动作：停用 POST /status body（I08 证明）', (tester) async {
