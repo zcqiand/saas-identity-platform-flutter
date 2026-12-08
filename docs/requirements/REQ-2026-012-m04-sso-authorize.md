@@ -70,3 +70,12 @@ flutter 仓无后端：AuthApi 仅 login/logout，控制台 JWT 流程不调 `/o
 | `lib/core/auth/providers.dart` | +oauthApiProvider |
 | `lib/main.dart` | Authed 分支接 SsoHandoff |
 | `test/core/auth/sso_handoff_test.dart` | 新建 4 测 |
+
+## 人工验收记录（GA 前置锚）
+
+- **✅ 2026-12-08 人工验收通过**：REQ-2026-013 验收收口批 live 联调探针段收官
+  （证据 `_work/acceptance-batch1/evidence-m00.md`），用户签收「人工验收通过」。
+  F03.I01 授权码签发 live 探针 PASS（code=saas-code-… 签发；实现要求 scope 必填
+  而 shared 契约 optional——口径分叉已入人裁清单，不阻塞本行验收）。
+  F03.I02 OIDC token 端点=裁定不交付（§4 不在片，保持规划）。
+  GA 翻转 1 I，F03 行保持开发中（I02 挂账）随批执行（tree_change --apply）。

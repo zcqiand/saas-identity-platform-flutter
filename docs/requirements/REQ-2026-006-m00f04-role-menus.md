@@ -50,3 +50,11 @@
 | M00.F04.I02 | 角色已授权菜单查询 | 变更 | 规划 → 开发中（T2） | T2 |
 | M00.F04.I03 | 整批设置角色菜单 | 变更 | 规划 → 开发中（T2，PUT 全量替换） | T2 |
 | M00.F04.I04 | 清空角色菜单 | 变更 | 规划 → 开发中（T2，DELETE + 确认） | T2 |
+
+## 人工验收记录（GA 前置锚）
+
+- **✅ 2026-12-08 人工验收通过**：REQ-2026-013 验收收口批 live 联调探针段收官
+  （证据 `_work/acceptance-batch1/evidence-m00.md`），用户签收「人工验收通过」。
+  I02/I03/I04 三行 live 探针全 PASS（GET 对象信封 {menuIds,...} 回显精确
+  pre[]→post[2]→clear[]；PUT 全量替换+DELETE 清空还原）。
+  GA 翻转 3 I + F04 行随批执行（tree_change --apply）。

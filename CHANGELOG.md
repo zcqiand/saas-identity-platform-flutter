@@ -23,6 +23,19 @@
 
 ## [Unreleased]
 
+- docs+tree(req): REQ-2026-013 验收收口批 GA 翻转收官（2026-12-08 用户签收
+  「人工验收通过」）——① 8 份 REQ（004~008/010/011/012）各补「人工验收记录
+  （GA 前置锚）」节：批①②③ live 探针 37 行机器证据（M00 18/19+M01 4/4+
+  M04 15/15，对端 nextjs:5101，证据 `_work/acceptance-batch1/evidence-m00.md`）；
+  ② 树 GA 翻转 45 行（37 I + 8 F）开发中→已上线，一提案一写一焚（tree-change
+  audit applied_at 2026-12-08T09:14）；**不翻四行**：M00.F02.I06（nextjs 缺
+  invitations API route 405，基准仓缺陷人裁项）/ M00.F02.I07（待 BASE）/
+  M04.F03.I02（裁定不交付）/ M04.F04.I08（批③补角交付中）+ M01.F05（规划）。
+  探针副产物三条入人裁清单：① nextjs 缺 POST /members/invitations 路由（405）
+  ② nextjs PUT role-menus 无效 menuId→500 应 4xx ③ authorize scope 契约
+  optional vs nextjs 必填口径分叉（ADR-0029 类）。全量门禁 L0-L5 绿 exit 0
+  （69 条目；软告警「已上线无设计映射」45 项同族既有类）。
+
 - docs+tree(req): REQ-2026-013 澄清收口批（2026-12-08 用户「按推荐」裁决）——
   ① REQ 澄清记录 6 项落档+批次形状修正：核对 git 史与 trace 面发现 38 I 行
   已实现+测试在案（45 ID 全挂锚），追赶批定性为**验收收口批**（T1-T3 验收波

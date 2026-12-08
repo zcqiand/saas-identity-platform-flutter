@@ -2,19 +2,244 @@
   "schema": 1,
   "approved": false,
   "mirror": true,
-  "base_sha": "7b664017fd0bc0d3",
-  "summary": "M01.F04 F 行倒挂修正第二步（开发中→已上线）——三 I 行已 GA，REQ-2026-001 §7「2026-10-07 人工验收通过」验收记录在案，2026-12-08 用户澄清裁决按推荐收口",
+  "base_sha": "3b7e7081f23b7a15",
+  "summary": "REQ-2026-013 验收收口批 GA 翻转：批①②③ live 探针段收官+用户 2026-12-08 签收「人工验收通过」，45 行 开发中→已上线（37 I + 8 F）；M00.F02.I06（nextjs 缺 invitations 路由，人裁项）/M04.F03.I02（裁定不交付）/M04.F04.I08（批③待交付）/M01.F05（规划）不翻",
   "changes": [
     {
-      "id": "M01.F04",
+      "id": "M00.F03",
       "action": "变更",
-      "name": "SSO 登录",
-      "reason": "REQ-2026-001"
+      "reason": "REQ-2026-005 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F04",
+      "action": "变更",
+      "reason": "REQ-2026-006 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F05",
+      "action": "变更",
+      "reason": "REQ-2026-007 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F02.I01",
+      "action": "变更",
+      "reason": "REQ-2026-004 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F02.I02",
+      "action": "变更",
+      "reason": "REQ-2026-004 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F02.I03",
+      "action": "变更",
+      "reason": "REQ-2026-004 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F02.I04",
+      "action": "变更",
+      "reason": "REQ-2026-004 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F02.I05",
+      "action": "变更",
+      "reason": "REQ-2026-004 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F02.I08",
+      "action": "变更",
+      "reason": "REQ-2026-004 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md；I06 阻塞于 nextjs 缺 invitations 路由不翻）"
+    },
+    {
+      "id": "M00.F03.I01",
+      "action": "变更",
+      "reason": "REQ-2026-005 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F03.I02",
+      "action": "变更",
+      "reason": "REQ-2026-005 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F03.I03",
+      "action": "变更",
+      "reason": "REQ-2026-005 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F03.I04",
+      "action": "变更",
+      "reason": "REQ-2026-005 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F03.I05",
+      "action": "变更",
+      "reason": "REQ-2026-005 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F04.I02",
+      "action": "变更",
+      "reason": "REQ-2026-006 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F04.I03",
+      "action": "变更",
+      "reason": "REQ-2026-006 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F04.I04",
+      "action": "变更",
+      "reason": "REQ-2026-006 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F05.I01",
+      "action": "变更",
+      "reason": "REQ-2026-007 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F05.I02",
+      "action": "变更",
+      "reason": "REQ-2026-007 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F05.I03",
+      "action": "变更",
+      "reason": "REQ-2026-007 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M00.F05.I04",
+      "action": "变更",
+      "reason": "REQ-2026-007 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M01.F01",
+      "action": "变更",
+      "reason": "REQ-2026-008 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M01.F02",
+      "action": "变更",
+      "reason": "REQ-2026-008 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M01.F03",
+      "action": "变更",
+      "reason": "REQ-2026-008 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M01.F01.I01",
+      "action": "变更",
+      "reason": "REQ-2026-008 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M01.F02.I01",
+      "action": "变更",
+      "reason": "REQ-2026-008 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M01.F03.I01",
+      "action": "变更",
+      "reason": "REQ-2026-008 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M01.F03.I02",
+      "action": "变更",
+      "reason": "REQ-2026-008 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F01",
+      "action": "变更",
+      "reason": "REQ-2026-010 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F02",
+      "action": "变更",
+      "reason": "REQ-2026-010 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F01.I01",
+      "action": "变更",
+      "reason": "REQ-2026-010 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F01.I02",
+      "action": "变更",
+      "reason": "REQ-2026-010 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F01.I03",
+      "action": "变更",
+      "reason": "REQ-2026-010 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F01.I04",
+      "action": "变更",
+      "reason": "REQ-2026-010 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F01.I05",
+      "action": "变更",
+      "reason": "REQ-2026-010 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F01.I06",
+      "action": "变更",
+      "reason": "REQ-2026-010 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F02.I01",
+      "action": "变更",
+      "reason": "REQ-2026-010 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F03.I01",
+      "action": "变更",
+      "reason": "REQ-2026-012 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md；I02 裁定不交付保持规划）"
+    },
+    {
+      "id": "M04.F04.I01",
+      "action": "变更",
+      "reason": "REQ-2026-011 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md；I08 批③待交付不翻）"
+    },
+    {
+      "id": "M04.F04.I02",
+      "action": "变更",
+      "reason": "REQ-2026-011 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F04.I03",
+      "action": "变更",
+      "reason": "REQ-2026-011 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F04.I04",
+      "action": "变更",
+      "reason": "REQ-2026-011 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F04.I05",
+      "action": "变更",
+      "reason": "REQ-2026-011 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F04.I06",
+      "action": "变更",
+      "reason": "REQ-2026-011 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
+    },
+    {
+      "id": "M04.F04.I07",
+      "action": "变更",
+      "reason": "REQ-2026-011 GA 翻转：2026-12-08 人工验收通过（REQ-2026-013 验收收口批 live 探针 evidence-m00.md）"
     }
   ],
   "sync_files": [
-    "docs/requirements/REQ-2026-001-login-slice.md",
-    "docs/requirements/REQ-2026-013-flutter-catch-up.md"
+    "docs/requirements/REQ-2026-004-m00f02-tenant-members.md",
+    "docs/requirements/REQ-2026-005-m00f03-tenant-roles.md",
+    "docs/requirements/REQ-2026-006-m00f04-role-menus.md",
+    "docs/requirements/REQ-2026-007-m00f05-tenant-applications.md",
+    "docs/requirements/REQ-2026-008-m01-user-management.md",
+    "docs/requirements/REQ-2026-010-m04-app-management-slice1.md",
+    "docs/requirements/REQ-2026-011-m04-menu-management.md",
+    "docs/requirements/REQ-2026-012-m04-sso-authorize.md"
   ],
-  "applied_at": "2026-12-08T07:34:58+0800"
+  "applied_at": "2026-12-08T09:14:37+0800"
 }

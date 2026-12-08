@@ -62,3 +62,12 @@ PATCH vs delete DELETE 异方法同路径（folded 各自 handler）；reorder P
 | lib | features/appmenus/*（4 新文件） | 新增 |
 | lib | features/appadmin/client_detail_page.dart | 加「菜单」入口 |
 | test | features/appmenus/menu_admin_test.dart | 新增 |
+
+## 人工验收记录（GA 前置锚）
+
+- **✅ 2026-12-08 人工验收通过**：REQ-2026-013 验收收口批 live 联调探针段收官
+  （证据 `_work/acceptance-batch1/evidence-m00.md`），用户签收「人工验收通过」。
+  F04.I01-I07 七行 live 探针全 PASS（列表 n=28/创建/详情/更新/删除/
+  reorder 原序还原/move-parent）。F04.I08 当前用户有效菜单不在本片
+  （REQ-2026-013 批③补角交付，保持开发中）。GA 翻转 7 I，F04 行保持
+  开发中（I08 未清）随批执行（tree_change --apply）。

@@ -62,3 +62,13 @@
 | M00.F02.I05 | 删除成员 | 变更 | 规划 → 开发中（T3） | T3 |
 | M00.F02.I06 | 邀请成员 | 变更 | 规划 → 开发中（T2） | T2 |
 | M00.F02.I08 | 状态切换 | 变更 | 规划 → 开发中（T3） | T3 |
+
+## 人工验收记录（GA 前置锚）
+
+- **✅ 2026-12-08 人工验收通过**：REQ-2026-013 验收收口批 live 联调探针段收官
+  （对端 saas-nextjs dev :5101，saas_dev 种子库；证据
+  `_work/acceptance-batch1/evidence-m00.md`），用户签收「人工验收通过」。
+  I01/I02/I03/I04/I05/I08 六行 live 探针全 PASS（CRUD 往返+状态切换还原）；
+  **I06 邀请成员 BLOCKED 不翻转**——nextjs 缺 `POST /members/invitations`
+  API route（405，基准仓缺陷已入人裁清单，修复须含 CT 同步断言）。
+  GA 翻转 6 I + F02 行保持开发中随批执行（tree_change --apply 免批通道）。

@@ -66,3 +66,11 @@ public GET 异路径；status PUT 独立路径）。fixtures：`clientJson`/`cli
 | lib | main.dart | 壳加「应用」入口 |
 | test | features/appadmin/client_admin_test.dart | 新增 |
 | test | support/tenant_fixtures.dart | 追加 3 fixture |
+
+## 人工验收记录（GA 前置锚）
+
+- **✅ 2026-12-08 人工验收通过**：REQ-2026-013 验收收口批 live 联调探针段收官
+  （证据 `_work/acceptance-batch1/evidence-m00.md`），用户签收「人工验收通过」。
+  F01.I01-I06 六行 live 探针全 PASS（列表 n=4/创建/详情密钥不回显/更新/删除/
+  匿名元数据）+ F02.I01 启停双向 PASS。GA 翻转 7 I + F01/F02 行随批执行
+  （tree_change --apply）。
