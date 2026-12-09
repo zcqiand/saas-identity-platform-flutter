@@ -1,5 +1,7 @@
 # SaaS 多租户多应用身份平台 · Flutter 端
 
+简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
+
 SaaS 多租户多应用身份平台的 Flutter 客户端（Android + Web）。学习路线驱动（roadmap.sh/flutter），需求与 API 基线 = `saas-identity-platform-shared` TypeSpec SSOT；react 仓仅为 UI/交互参照实现。
 
 API 面只认 `saas-identity-platform-shared` TypeSpec 生成物（openapi.yaml → dart-dio client），后端可在 nextjs / springboot / aspnetcore 之间切换。
