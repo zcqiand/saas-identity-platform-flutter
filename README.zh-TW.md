@@ -1,6 +1,6 @@
 # SaaS 多租戶多應用身份平臺 · Flutter 端
 
-[简体中文](README.md) | 繁體中文 | [English](README.en.md) | [日本語](README.ja.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | 繁體中文 | [日本語](README.ja.md)
 
 SaaS 多租戶多應用身份平臺的 Flutter 客戶端（Android + Web）。學習路線驅動（roadmap.sh/flutter），需求與 API 基線 = `saas-identity-platform-shared` TypeSpec SSOT；react 倉僅為 UI/互動參照實現。
 

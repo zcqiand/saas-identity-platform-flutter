@@ -1,6 +1,6 @@
 # SaaS マルチテナント・マルチアプリケーション ID プラットフォーム · Flutter クライアント
 
-[简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | 日本語
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | 日本語
 
 SaaS マルチテナント・マルチアプリケーション ID プラットフォームの Flutter クライアント(Android + Web)。学習ロードマップ駆動(roadmap.sh/flutter)。要件と API ベースライン = `saas-identity-platform-shared` TypeSpec SSOT。react リポジトリは UI/インタラクションの参照実装にすぎません。
 

@@ -1,95 +1,95 @@
-# SaaS 多租户多应用身份平台 · Flutter 端
+# SaaS Multi-Tenant Multi-Application Identity Platform · Flutter Client
 
-简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
+English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
 
-SaaS 多租户多应用身份平台的 Flutter 客户端（Android + Web）。学习路线驱动（roadmap.sh/flutter），需求与 API 基线 = `saas-identity-platform-shared` TypeSpec SSOT；react 仓仅为 UI/交互参照实现。
+Flutter client of the SaaS multi-tenant multi-application identity platform (Android + Web). Learning-roadmap driven (roadmap.sh/flutter); requirements and API baseline = `saas-identity-platform-shared` TypeSpec SSOT; the react repo serves only as a UI/interaction reference implementation.
 
-API 面只认 `saas-identity-platform-shared` TypeSpec 生成物（openapi.yaml → dart-dio client），后端可在 nextjs / springboot / aspnetcore 之间切换。
+The API surface recognizes only artifacts generated from the `saas-identity-platform-shared` TypeSpec (openapi.yaml → dart-dio client); the backend can be swapped between nextjs / springboot / aspnetcore.
 
-## 快速开始
+## Quick Start
 
 ```bash
-# 0) 中国镜像（PowerShell，用户级 env）
+# 0) China mirror (PowerShell, user-level env)
 [Environment]::SetEnvironmentVariable('PUB_HOSTED_URL','https://pub.flutter-io.cn','User')
 [Environment]::SetEnvironmentVariable('FLUTTER_STORAGE_BASE_URL','https://storage.flutter-io.cn','User')
 
-# 1) 装 Flutter SDK 3.47.6 stable（官方 zip：
+# 1) Install Flutter SDK 3.47.6 stable (official zip:
 #    https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.47.6-stable.zip
-#    解压到无空格路径如 %LOCALAPPDATA%\flutter，PATH 加 flutter\bin）
+#    extract to a space-free path such as %LOCALAPPDATA%\flutter, add flutter\bin to PATH)
 flutter doctor
 
-# 2) 平台目录（一次；pubspec 不会被覆盖，git diff review；fresh clone 本仓后即在仓库根，无需 cd）
+# 2) Platform directory (once; pubspec will not be overwritten, review via git diff; after a fresh clone of this repo you are already at the repo root, no cd needed)
 flutter create --platforms=android,web --project-name saas_identity_platform_flutter .
 
-# 3) 依赖
+# 3) Dependencies
 flutter pub get
 
-# 4) 跑起来（web dev 端口钉死 5108——随机端口进不了 CORS 白名单）
+# 4) Run it (web dev port pinned to 5108 — random ports cannot get into the CORS whitelist)
 flutter run -d chrome --web-port 5108 --dart-define=API_BASE_URL=http://localhost:5101 --dart-define=SAAS_CLIENT_ID=saas-console
 
-# 5) 生成客户端（需 Node+Java+Dart）
+# 5) Generate client (requires Node+Java+Dart)
 bash scripts/gen-shared.sh
 ```
 
-> Phase 1 起登录需 `SAAS_CLIENT_ID`（本仓 `saas-console`，缺失启动即崩——硬规则 §1）。
-> token 存储走 `TokenStore` 缝：Android Keystore 级 / **Web 端 localStorage 级**
-> （flutter_secure_storage web 实现，与 react 参照同级，联调正式凭据前知悉）。
+> From Phase 1 on, login requires `SAAS_CLIENT_ID` (`saas-console` in this repo; missing it crashes at startup — hard rule §1).
+> Token storage goes through the `TokenStore` seam: Android Keystore level / **Web-side localStorage level**
+> (flutter_secure_storage web implementation, same tier as the react reference; be aware of this before testing with real credentials).
 
-## 生产部署
+## Production Deployment
 
-prod = `https://saas-flutter.xiangru.uk`（saas 家族 X08 扩展槽位，2026-10-10 启用）。
-形态与 saas-react 同款：CI 构建 Flutter Web release → `nginx:alpine` 静态容器（容器内 :80）→ VPS `127.0.0.1:5108:80` → nginx vhost 反代。prod 配置由根 `Dockerfile` `--dart-define` 烘焙（`API_BASE_URL=https://saas-nextjs.xiangru.uk` + `SAAS_CLIENT_ID=saas-console`），禁兜底、缺失 fail-fast。
+prod = `https://saas-flutter.xiangru.uk` (saas family X08 extension slot, enabled 2026-10-10).
+Same shape as saas-react: CI builds the Flutter Web release → `nginx:alpine` static container (:80 inside the container) → VPS `127.0.0.1:5108:80` → nginx vhost reverse proxy. The prod configuration is baked into the root `Dockerfile` via `--dart-define` (`API_BASE_URL=https://saas-nextjs.xiangru.uk` + `SAAS_CLIENT_ID=saas-console`); no fallback allowed, fail-fast when missing.
 
 ```bash
-# tag 即放行：全量回归绿后打（tag 命名铁律 v<X>.<Y>.<Z>-<YYYYMMDD>）
+# A tag is the release signal: tag after the full regression is green (tag naming hard rule v<X>.<Y>.<Z>-<YYYYMMDD>)
 git tag v0.2.1-20261010
-git push origin master v0.2.1-20261010   # CI test → 镜像 → VPS → vhost 自渲染，全自动
+git push origin master v0.2.1-20261010   # CI test → image → VPS → vhost self-rendering, fully automatic
 ```
 
-首次配置需 5 个 GitHub secrets（无 app secret）：`DOCKER_USERNAME` / `DOCKER_PASSWORD` / `VPS_HOST` / `VPS_USER` / `VPS_SSH_KEY`。回滚 = VPS 重跑 deploy 脚本带旧 tag。
+First-time setup needs 5 GitHub secrets (no app secret): `DOCKER_USERNAME` / `DOCKER_PASSWORD` / `VPS_HOST` / `VPS_USER` / `VPS_SSH_KEY`. Rollback = re-run the deploy script on the VPS with the old tag.
 
-## 功能特性
+## Features
 
-镜像 saas-swift 树 M00/M01/M04 三模块（F 级 diff 实证与 shared 全树一致），全部 `规划`（学习路线分期：Phase 1 认证 → Phase 2 租户列表 → Phase 3 SSO 跳板）。
+Mirrors the saas-swift tree's three modules M00/M01/M04 (F-level diff confirms full-tree consistency with shared), all `规划` (planned; learning-roadmap phases: Phase 1 authentication → Phase 2 tenant list → Phase 3 SSO springboard).
 
-## 技术栈
+## Tech Stack
 
-| 技术 | 版本 |
+| Tech | Version |
 | :--- | :--- |
 | Flutter | 3.47.6 stable |
 | Dart | 3.13.5 |
-| 状态管理 | flutter_riverpod 3.4.3 |
-| 网络 | dio 5.11.1 |
+| State management | flutter_riverpod 3.4.3 |
+| Networking | dio 5.11.1 |
 | codegen | openapi-generator 7.25.0 dart-dio |
-| 目标平台 | Android + Web（iOS 缓做） |
+| Target platforms | Android + Web (iOS deferred) |
 
-> 依赖版本与 `version-lock.json` 的 `version_lock` 一致，不引入 lock 外的库。
+> Dependency versions match `version_lock` in `version-lock.json`; do not introduce libraries outside the lock.
 
-## 需求基线
+## Requirements Baseline
 
-- **需求与 API 基线 = `saas-identity-platform-shared` TypeSpec SSOT**：行为规格读 `tsp/*.tsp`，API client 只用 shared 仓 `generated/openapi/openapi.yaml` 生成的 dart-dio 代码（禁手写接口层，suite 硬规则 §4）。
-- 范围：M00/M01/M04；M/F 编号沿用 swift 树（同 shared BASE 双账本），便于跨仓对照。
-- UI/交互参照：`../saas-identity-platform-react`（参照实现，非基线）。
+- **Requirements and API baseline = `saas-identity-platform-shared` TypeSpec SSOT**: read behavior specs from `tsp/*.tsp`; the API client uses only dart-dio code generated from the shared repo's `generated/openapi/openapi.yaml` (hand-written interface layers forbidden, suite hard rule §4).
+- Scope: M00/M01/M04; M/F numbering follows the swift tree (same shared BASE dual ledger) for easy cross-repo comparison.
+- UI/interaction reference: `../saas-identity-platform-react` (reference implementation, not the baseline).
 
-## 配套书籍及章节映射
+## Companion Book & Chapter Mapping
 
-> 同一案例仓后续接入其他书籍时，在此节下新增书籍小节。
+> When the same case repo is later connected to other books, add a book subsection under this section.
 
-### 书一《Flutter 从入门到项目实践》（卷四）
+### Book 1: "Flutter: From Basics to Real-World Projects" (Volume 4)
 
-- 书稿定位：xr-know-019，第 28、29、30、31 章正文代码块挂本仓 `source=` 锚点
-- 配套版本：`v0.2.2-20261010`（registry 冻结 tag，代码以此为准）
+- Book positioning: xr-know-019; the body code blocks of Chapters 28, 29, 30 and 31 carry `source=` anchors to this repo
+- Companion version: `v0.2.2-20261010` (registry frozen tag; the code is governed by it)
 
-| 章 | 章题 | 对应源文件 |
+| Chapter | Chapter title | Source files |
 | :--- | :--- | :--- |
-| 28 | 案例二：SaaS 架构与多租户 | `lib/core/auth/login_page.dart` + `lib/features/tenants/tenants_list_page.dart` + `lib/features/tenants/tenant_detail_page.dart` |
-| 29 | 案例二：角色与菜单授权 | `lib/features/roles/role_list_page.dart` + `lib/features/roles/role_form_dialog.dart` + `lib/features/roles/role_detail_page.dart` + `lib/features/roles/role_menu_grant_page.dart` + `lib/features/appmenus/menu_tree_page.dart` + `lib/features/appmenus/menu_form_dialog.dart` |
-| 30 | 案例二：成员管理与应用集成 | `lib/features/members/member_list_page.dart` + `lib/features/members/member_form_dialog.dart` + `lib/features/members/member_detail_page.dart` + `lib/features/members/assign_member_roles_dialog.dart` + `lib/features/appadmin/client_list_page.dart` + `lib/features/appadmin/client_form_dialog.dart` + `lib/features/appadmin/client_detail_page.dart` + `lib/features/applications/application_list_page.dart` + `lib/features/applications/subscribe_application_dialog.dart` |
-| 31 | 案例二：联调验收与生产发布 | — |
+| 28 | Case 2: SaaS architecture and multi-tenancy | `lib/core/auth/login_page.dart` + `lib/features/tenants/tenants_list_page.dart` + `lib/features/tenants/tenant_detail_page.dart` |
+| 29 | Case 2: Role and menu authorization | `lib/features/roles/role_list_page.dart` + `lib/features/roles/role_form_dialog.dart` + `lib/features/roles/role_detail_page.dart` + `lib/features/roles/role_menu_grant_page.dart` + `lib/features/appmenus/menu_tree_page.dart` + `lib/features/appmenus/menu_form_dialog.dart` |
+| 30 | Case 2: Member management and application integration | `lib/features/members/member_list_page.dart` + `lib/features/members/member_form_dialog.dart` + `lib/features/members/member_detail_page.dart` + `lib/features/members/assign_member_roles_dialog.dart` + `lib/features/appadmin/client_list_page.dart` + `lib/features/appadmin/client_form_dialog.dart` + `lib/features/appadmin/client_detail_page.dart` + `lib/features/applications/application_list_page.dart` + `lib/features/applications/subscribe_application_dialog.dart` |
+| 31 | Case 2: Joint acceptance testing and production release | — |
 
-## 快速链接
+## Quick Links
 
-- [CLAUDE.md](CLAUDE.md) — 开发约定与编码规范
-- [功能规格.md](docs/functions/function-tree.md) — 功能名称、描述与验收标准
-- [未来开发计划](PLAN.md) — 待办与迭代方向
-- [更新日志](CHANGELOG.md) — 版本变更记录
+- [CLAUDE.md](CLAUDE.md) — development conventions and coding standards
+- [Function spec](docs/functions/function-tree.md) — feature names, descriptions and acceptance criteria
+- [Future plans](PLAN.md) — backlog and iteration direction
+- [Changelog](CHANGELOG.md) — version change history
